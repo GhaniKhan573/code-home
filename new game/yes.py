@@ -71,6 +71,8 @@ while running:
     # Update animation frame 
     walk()
     
+    
+    #cooldown between frames
     c_time = pygame.time.get_ticks()
     if c_time - last_upd >= ani_cd:
         c_frame = (c_frame + 1) % len(walk_frames)
