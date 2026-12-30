@@ -18,6 +18,10 @@ GREEN = (0, 245, 20)
 PINK = (230, 75, 95)
 BG = (30, 30, 30)
 
+
+
+
+
 input_rect = pygame.Rect(100, 100, 140, 32)
 user_text = 'hi'
 
@@ -27,11 +31,11 @@ base_font = pygame.font.Font(None, 32)
 screen.fill(BG)  
 
 text_selected = False
-
 running = True
-while running:
+
     
-    
+def type_text():
+    global user_text, text_selected, box_color    
     if text_selected:       
         box_color = ORANGE
     else:
@@ -64,14 +68,29 @@ while running:
                 else:
                     user_text += event.unicode  #add character to the typing string
 
-    text_surface = base_font.render(user_text, True, WHITE) #text
 
-    #keys = pygame.key.get_pressed()
+
+    text_surface = base_font.render(user_text, True, WHITE) #text
+    
+    
+
+
    
 
     screen.blit(text_surface, (input_rect.x + 5, input_rect.y + 5)) #print text
 
     input_rect.w = max(50, text_surface.get_width() + 10) #resize the box and the max function is used to set a minimum width of 50 pixels for the input box. 
+
+
+
+
+
+
+
+running = True
+while running:
+    
+    type_text()
 
     pygame.display.flip()
     clock.tick(60)
